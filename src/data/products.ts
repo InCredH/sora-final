@@ -277,8 +277,8 @@ export const PRODUCTS: Product[] = [
     reelCaption:
       "Nagi (凪) means calm. Crystal-clear frame. Warm amber lenses. Effortless style, quiet confidence. ✦",
 
-    inStock: true,
-    stockQuantity: 2,
+    inStock: false,
+    stockQuantity: 0,
 
     unisex: true,
     weightGrams: 44,
