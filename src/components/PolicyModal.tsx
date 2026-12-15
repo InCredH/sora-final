@@ -75,7 +75,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyKey, onClose }) 
             We only collect what we need to deliver your order: your name, address, city, pincode and WhatsApp number. We never sell, rent or trade it.
           </p>
           <ul className="list-disc pl-5 space-y-2 text-[#C8A96B]/90">
-            <li>Payments go through a secure Razorpay link. We never see your card or bank details.</li>
+            <li>Choose Cash on Delivery or pay online through a secure Razorpay link. We never see your card or bank details.</li>
             <li>We share your delivery details only with our delivery partner.</li>
             <li>No advertising cookies, tracking or analytics.</li>
             <li>To see, correct or delete your information, email <span className="text-white font-medium">hello@yoursora.shop</span>.</li>

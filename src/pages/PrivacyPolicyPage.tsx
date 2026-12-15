@@ -78,7 +78,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <li><strong>Your order:</strong> the frames, colours, quantities and price.</li>
                 <li><strong>Emails:</strong> if you email us, your email address and message.</li>
               </ul>
-              <p>This website never asks for your card or bank details. Once your order is confirmed, we send you a Razorpay payment link on WhatsApp. You pay on Razorpay&rsquo;s secure page (UPI, card or netbanking), and we never see your card or bank details.</p>
+              <p>This website never asks for your card or bank details. You can choose Cash on Delivery or online payment. If you choose online payment, we send you a Razorpay link on WhatsApp; you pay on Razorpay&rsquo;s secure page (UPI, card or netbanking), and we never see your card or bank details.</p>
             </div>
           </section>
 
@@ -114,7 +114,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               <p>We never sell, rent or trade your information. We only share it where needed to complete your order:</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li><strong>Our delivery partner</strong> receives your name, address and phone number so they can deliver your parcel.</li>
-                <li><strong>Razorpay</strong> processes your payment, under Razorpay&rsquo;s own privacy policy.</li>
+                <li><strong>Razorpay</strong> processes online payments, under Razorpay&rsquo;s own privacy policy.</li>
                 <li><strong>WhatsApp</strong> (owned by Meta) carries your order messages, under WhatsApp&rsquo;s own privacy policy.</li>
               </ul>
             </div>

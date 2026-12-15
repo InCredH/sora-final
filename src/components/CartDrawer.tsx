@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useShop } from '../context/ShopContext';
 import { X, Minus, Plus, ShoppingBag, ArrowRight, Trash2, Tag, CheckCircle2 } from 'lucide-react';
-import { buildEnquiryMessage, openWhatsAppEnquiry } from '../utils/whatsappEnquiry';
+import { buildEnquiryMessage, openWhatsAppEnquiry, type PaymentMethod } from '../utils/whatsappEnquiry';
 import { BUNDLE_TIERS, isBundleEligible } from '../data/products';
 import { describeBundles } from '../utils/pricing';
 
@@ -37,6 +37,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
   const [customerAddress, setCustomerAddress] = useState('');
   const [customerPincode, setCustomerPincode] = useState('');
   const [customerCity, setCustomerCity] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('online');
   const [showErrors, setShowErrors] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const addressRef = useRef<HTMLTextAreaElement>(null);
@@ -102,6 +103,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
       bundleDiscount,
       total: finalTotal,
       formatPrice,
+      paymentMethod,
       customerName,
       customerAddress,
       customerCity,
@@ -180,8 +182,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
 
               <div className="mt-6 p-4 bg-white border border-[#2C211B]/10 rounded-lg text-left text-xs font-mono-tech space-y-2">
                 <div className="flex justify-between text-[#6B7055]">
-                  <span>Total Amount (COD / Online):</span>
+                  <span>Total Amount:</span>
                   <span className="text-[#2C211B] font-bold">{formatPrice(finalTotal)}</span>
+                </div>
+                <div className="flex justify-between text-[#6B7055]">
+                  <span>Payment preference:</span>
+                  <span className="text-[#2C211B] font-bold">
+                    {paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online'}
+                  </span>
                 </div>
               </div>
             </div>
@@ -455,6 +463,40 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
                       </div>
                     </div>
 
+                    <fieldset className="space-y-2">
+                      <legend className="text-[10px] font-mono-tech uppercase tracking-wider font-bold text-[#6B7055]">
+                        Payment method
+                      </legend>
+                      <label className="flex items-start gap-2.5 p-2.5 bg-white border border-[#2C211B]/20 rounded cursor-pointer">
+                        <input
+                          type="radio"
+                          name="payment-method"
+                          value="cod"
+                          checked={paymentMethod === 'cod'}
+                          onChange={() => setPaymentMethod('cod')}
+                          className="mt-0.5 accent-[#861F3A]"
+                        />
+                        <span>
+                          <span className="block text-xs font-mono-tech font-bold text-[#2C211B]">Cash on Delivery (COD)</span>
+                          <span className="block text-[10px] font-mono-tech text-[#6B7055]">Pay when your order is delivered</span>
+                        </span>
+                      </label>
+                      <label className="flex items-start gap-2.5 p-2.5 bg-white border border-[#2C211B]/20 rounded cursor-pointer">
+                        <input
+                          type="radio"
+                          name="payment-method"
+                          value="online"
+                          checked={paymentMethod === 'online'}
+                          onChange={() => setPaymentMethod('online')}
+                          className="mt-0.5 accent-[#861F3A]"
+                        />
+                        <span>
+                          <span className="block text-xs font-mono-tech font-bold text-[#2C211B]">Online payment</span>
+                          <span className="block text-[10px] font-mono-tech text-[#6B7055]">Get a secure Razorpay link on WhatsApp</span>
+                        </span>
+                      </label>
+                    </fieldset>
+
                     {/* Breakdown (only when there's something to break down) */}
                     {(bundleDiscount > 0 || discountAmount > 0) && (
                       <div className="space-y-1 text-[11px] font-mono-tech text-[#6B7055]">
@@ -506,7 +548,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
                   <ArrowRight size={15} />
                 </button>
                 <div className="flex flex-wrap items-center justify-center gap-x-1.5 text-[9.5px] font-mono-tech text-[#6B7055] text-center">
-                  <span>You'll get a secure Razorpay payment link on WhatsApp  UPI, cards & netbanking</span>
+                  <span>
+                    {paymentMethod === 'cod'
+                      ? 'Pay in cash when your order is delivered'
+                      : "You'll get a secure Razorpay payment link on WhatsApp · UPI, cards & netbanking"}
+                  </span>
                   <span>AVAILABLE FROM 10AM - 12 MIDNIGHT</span>
                   {/* <button
                     type="button"

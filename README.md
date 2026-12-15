@@ -122,7 +122,7 @@ Creates an optimized production bundle in `dist/`.
 |---|---|---|
 | **Catalogue & Inventory** | Type-safe dataset (`src/data/products.ts`) with real SORA models | Headless Shopify Storefront API / MedusaJS / Commerce Layer |
 | **Cart & Persistence** | Reactive `ShopContext` with `localStorage` persistence | Server-synchronized cart session with customer accounts |
-| **Checkout & Payments** | Simulated concierge checkout with order reference generation | Razorpay Payments API (India) / Stripe Elements (Global) |
+| **Checkout & Payments** | WhatsApp order enquiry with Cash on Delivery or online payment preference (Razorpay link) | Razorpay Payments API (India) / Stripe Elements (Global) |
 | **Courier & Logistics** | Automated shipping threshold calculations | Blue Dart Apex API / DHL Express Worldwide Webhooks |
 | **Order Management** | Receipt docket display with tracking estimates | Webhook events dispatching transactional emails via Resend / SendGrid |
 | **Customer Reviews** | Verified patron testimonials model | Yotpo / Okendo / Custom reviews API |
