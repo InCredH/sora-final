@@ -5,6 +5,8 @@ import { AppliedBundle, describeBundles } from './pricing';
 // Business WhatsApp number in international format (country code + number, no "+" or spaces).
 export const ENQUIRY_WHATSAPP_NUMBER = '917021240047';
 
+export type PaymentMethod = 'cod' | 'online';
+
 interface EnquiryDetails {
   cart: CartItem[];
   subtotal: number;
@@ -14,6 +16,7 @@ interface EnquiryDetails {
   bundleDiscount: number;
   total: number;
   formatPrice: (amount: number) => string;
+  paymentMethod: PaymentMethod;
   customerName?: string;
   customerAddress?: string;
   customerCity?: string;
@@ -29,6 +32,7 @@ export const buildEnquiryMessage = ({
   bundleDiscount,
   total,
   formatPrice,
+  paymentMethod,
   customerName,
   customerAddress,
   customerCity,
@@ -66,6 +70,7 @@ export const buildEnquiryMessage = ({
       ? [`Discount${appliedPromo ? ` (${appliedPromo})` : ''}: -${formatPrice(discountAmount)}`]
       : []),
     `*Total (Free shipping): ${formatPrice(total)}*`,
+    `Payment preference: ${paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online payment (Razorpay link on WhatsApp)'}`,
     '',
     'Please confirm availability and next steps. Thank you!',
   ];
