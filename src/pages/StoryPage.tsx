@@ -96,7 +96,7 @@ export const StoryPage: React.FC = () => {
               EVERY FRAME IS A PIECE OF THE SKY
             </h2>
             <p className="text-xs sm:text-sm text-[#6B7055] font-normal leading-relaxed">
-              Each SORA frame takes its name from a Japanese word for something you&rsquo;d find overhead: <strong className="text-[#2C211B]">Hoshi</strong> (the star), <strong className="text-[#2C211B]">Nagi</strong> (the calm), <strong className="text-[#2C211B]">Aozora</strong> (the blue sky), <strong className="text-[#2C211B]">Arashi</strong> (the storm) and <strong className="text-[#2C211B]">Yuhi</strong> (the sunset).
+              Every SORA frame takes its name from a Japanese word for something above us: the first light of dawn, a quiet moon, a drifting cloud, a storm rolling in. Look up on any given day and you&rsquo;ll find one of them, from <strong className="text-[#2C211B]">Akatsuki</strong> (the dawn) to <strong className="text-[#2C211B]">Yoru</strong> (the night).
             </p>
             <p className="text-xs sm:text-sm text-[#6B7055] font-normal leading-relaxed">
               The words are our inspiration. Each one sets the mood for a frame: its shape, its colour and the kind of day it&rsquo;s made for.
@@ -139,7 +139,7 @@ export const StoryPage: React.FC = () => {
               Sharp geometric gold, an oversized honey-amber statement, a silver cat-eye, a deep sage green, a classic tortoiseshell rectangle. The collection is small on purpose, so every frame has its own character.
             </p>
             <p className="text-xs sm:text-sm text-[#6B7055] font-normal leading-relaxed">
-              Mix them up: any two frames (except HOSHI) are ₹2,499 together.
+              Mix them up: any two frames are ₹2,499 together.
             </p>
           </div>
         </div>

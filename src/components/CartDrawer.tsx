@@ -218,7 +218,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
                     YOUR BAG IS CURRENTLY EMPTY
                   </h4>
                   <p className="text-xs text-[#6B7055] mt-2 max-w-xs font-normal">
-                    Explore the collection. Any 2 for ₹2,499*. *Except HOSHI.
+                    Explore the collection. Any 2 for ₹2,499.
                   </p>
                   <button
                     type="button"
@@ -236,7 +236,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
                   {/* Bundle nudge — slim banner at top */}
                   {unpairedEligibleUnits > 0 && (
                     <div className="mx-4 sm:mx-5 mt-3 px-3 py-2 bg-[#C8A96B]/15 border border-[#C8A96B]/40 text-[#2C211B] text-[10.5px] leading-snug font-mono-tech rounded">
-                      Add 1 more frame (any except HOSHI) → 2 for {formatPrice(BUNDLE_TIERS[0].price)}
+                      Add 1 more frame → 2 for {formatPrice(BUNDLE_TIERS[0].price)}
                     </div>
                   )}
 

@@ -7,7 +7,7 @@ import { SlidersHorizontal, X, Grid, LayoutGrid, Check, Sparkles } from 'lucide-
 const BUNDLE_FILTER = BUNDLE_OFFER.label;
 
 export const ShopPage: React.FC = () => {
-  const { selectedCategoryFilter, setSelectedCategoryFilter } = useShop();
+  const { selectedCategoryFilter, setSelectedCategoryFilter, polarizedOnly, setPolarizedOnly } = useShop();
   const [selectedShape, setSelectedShape] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
@@ -24,23 +24,27 @@ export const ShopPage: React.FC = () => {
       if (selectedCategoryFilter === BUNDLE_FILTER && !isBundleEligible(p)) return false;
       if (selectedShape !== 'All' && p.shape !== selectedShape) return false;
       if (inStockOnly && !isProductInStock(p)) return false;
+      if (polarizedOnly && !p.polarized) return false;
       return true;
     }).sort((a, b) => {
       if (sortBy === 'price-asc') return a.price - b.price;
       if (sortBy === 'price-desc') return b.price - a.price;
-      return 0; // featured maintains default order
+      // Featured: new arrivals first, otherwise the catalogue order.
+      return Number(Boolean(b.isNew)) - Number(Boolean(a.isNew));
     });
-  }, [selectedCategoryFilter, selectedShape, sortBy, inStockOnly]);
+  }, [selectedCategoryFilter, selectedShape, sortBy, inStockOnly, polarizedOnly]);
 
   const activeFiltersCount =
     (selectedCategoryFilter === BUNDLE_FILTER ? 1 : 0) +
     (selectedShape !== 'All' ? 1 : 0) +
-    (inStockOnly ? 1 : 0);
+    (inStockOnly ? 1 : 0) +
+    (polarizedOnly ? 1 : 0);
 
   const clearAllFilters = () => {
     setSelectedCategoryFilter('All');
     setSelectedShape('All');
     setInStockOnly(false);
+    setPolarizedOnly(false);
   };
 
   return (
@@ -120,17 +124,28 @@ export const ShopPage: React.FC = () => {
             ))}
           </div>
 
-          {/* Right Controls: Sort & In-stock */}
+          {/* Right Controls: Sort, In-stock & Polarized */}
           <div className="flex items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
-            <label className="flex items-center gap-2 text-xs font-mono-tech text-[#6B7055] cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(e) => setInStockOnly(e.target.checked)}
-                className="accent-[#861F3A] w-4 h-4 rounded"
-              />
-              <span className="text-[#2C211B] font-medium">In-Stock Only</span>
-            </label>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <label className="flex items-center gap-2 text-xs font-mono-tech text-[#6B7055] cursor-pointer select-none whitespace-nowrap">
+                <input
+                  type="checkbox"
+                  checked={inStockOnly}
+                  onChange={(e) => setInStockOnly(e.target.checked)}
+                  className="accent-[#861F3A] w-4 h-4 rounded"
+                />
+                <span className="text-[#2C211B] font-medium">In-Stock Only</span>
+              </label>
+              <label className="flex items-center gap-2 text-xs font-mono-tech text-[#6B7055] cursor-pointer select-none whitespace-nowrap">
+                <input
+                  type="checkbox"
+                  checked={polarizedOnly}
+                  onChange={(e) => setPolarizedOnly(e.target.checked)}
+                  className="accent-[#861F3A] w-4 h-4 rounded"
+                />
+                <span className="text-[#2C211B] font-medium">Polarized Only</span>
+              </label>
+            </div>
 
             <div className="flex items-center gap-2 text-xs font-mono-tech text-[#6B7055]">
               <span className="hidden sm:inline font-bold">SORT:</span>
@@ -196,7 +211,7 @@ export const ShopPage: React.FC = () => {
                 NO FRAMES MATCH YOUR FILTERS
               </h3>
               <p className="text-xs text-[#6B7055] font-mono-tech mt-2">
-                Try widening your category or shape selections.
+                Try widening your category, shape or lens selections.
               </p>
               <button
                 type="button"

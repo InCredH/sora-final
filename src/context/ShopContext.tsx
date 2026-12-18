@@ -41,7 +41,7 @@ interface ShopContextType {
   bundleDiscount: number;
   bundleCount: number;
   bundles: AppliedBundle[];
-  /** Bundle-eligible frames in the cart (everything except HOSHI). */
+  /** Bundle-eligible frames in the cart (everything except the Hero tier). */
   eligibleUnits: number;
   /** Bundle-eligible frames in the cart that are not in a bundle. */
   unpairedEligibleUnits: number;
@@ -64,6 +64,9 @@ interface ShopContextType {
   // Category filter synchronization across pages
   selectedCategoryFilter: string;
   setSelectedCategoryFilter: (category: string) => void;
+  // "Polarized Only" shop filter, so other pages can link straight to it
+  polarizedOnly: boolean;
+  setPolarizedOnly: (on: boolean) => void;
 
   // Currency (Strictly INR)
   currency: Currency;
@@ -182,6 +185,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('All');
+  const [polarizedOnly, setPolarizedOnly] = useState(false);
 
   // Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -373,6 +377,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Category Filter
         selectedCategoryFilter,
         setSelectedCategoryFilter,
+        polarizedOnly,
+        setPolarizedOnly,
         // Currency strictly INR
         currency: 'INR',
         setCurrency: () => {},

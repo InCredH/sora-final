@@ -1,17 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, Tag, Truck, ShieldCheck, BadgeIndianRupee } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { PRODUCTS, BUNDLE_TIERS, isBundleEligible } from '../data/products';
+import { PRODUCTS, BUNDLE_TIERS, isBundleEligible, isProductInStock } from '../data/products';
 
 /* ------------------------------------------------------------------ */
 /* Data derived from the catalogue, so prices/names never go stale.   */
 /* ------------------------------------------------------------------ */
 const hoshi = PRODUCTS.find((p) => p.id === 'prod_hoshi');
 const arashi = PRODUCTS.find((p) => p.id === 'prod_arashi');
+const polarized = PRODUCTS.filter((p) => p.polarized);
+const polarizedFrom = polarized.length ? Math.min(...polarized.map((p) => p.price)) : 0;
+const listNames = (names: string[]) => names.join(', ').replace(/, ([^,]*)$/, ' & $1');
+const angleShot = (images: string[]) => images.find((src) => /cross/.test(src)) ?? images[0];
 const hoshiBlack =
   hoshi?.variants.find((v) => /black/i.test(v.colorName)) ?? hoshi?.variants[0];
 
-const eligible = PRODUCTS.filter(isBundleEligible);
+// Only frames you can actually buy right now.
+const eligible = PRODUCTS.filter((p) => isBundleEligible(p) && isProductInStock(p));
 const lowestPrice = Math.min(...PRODUCTS.map((p) => p.price));
 // Biggest saving from a single bundle of the priciest eligible frames.
 const maxBundleSaving = Math.max(
@@ -23,7 +28,14 @@ const maxBundleSaving = Math.max(
 
 const AUTOPLAY_MS = 3500;
 
-type SlideImage = { src: string; srcSm: string; alt: string; position?: string };
+type SlideImage = {
+  src: string;
+  srcSm: string;
+  alt: string;
+  position?: string;
+  /** 'contain' for studio product shots, shown whole on a matching backdrop. */
+  fit?: 'cover' | 'contain';
+};
 
 interface Slide {
   id: string;
@@ -40,7 +52,7 @@ interface Slide {
 }
 
 export const HeroCarousel: React.FC = () => {
-  const { openProductDetail, setCurrentView, formatPrice } = useShop();
+  const { openProductDetail, setCurrentView, setSelectedCategoryFilter, setPolarizedOnly, formatPrice } = useShop();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -48,6 +60,12 @@ export const HeroCarousel: React.FC = () => {
   const goShop = () => {
     setCurrentView('shop');
     window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const shopPolarized = () => {
+    setSelectedCategoryFilter('All');
+    setPolarizedOnly(true);
+    goShop();
   };
 
   const slides: Slide[] = [
@@ -61,7 +79,7 @@ export const HeroCarousel: React.FC = () => {
           Any 2 frames
           <br />
           <span className="font-serif-editorial italic font-normal normal-case text-[#F5D9A8]">
-            for {formatPrice(BUNDLE_TIERS[0].price)}*
+            for {formatPrice(BUNDLE_TIERS[0].price)}
           </span>
         </>
       ),
@@ -72,7 +90,6 @@ export const HeroCarousel: React.FC = () => {
       priceLine: (
         <>
           <span className="text-[#F5EFE3] font-extrabold">Save up to {formatPrice(maxBundleSaving)}</span>
-          {/* <span className="text-[#F5D9A8]"> *Except HOSHI</span> */}
           {/* <span className="hidden sm:inline text-[#F5EFE3]/60"> · Applied automatically in your bag</span> */}
         </>
       ),
@@ -95,7 +112,43 @@ export const HeroCarousel: React.FC = () => {
       ]
     },
 
-    // 2 — Signature / premium: HOSHI, new in Gold & Black
+    // 2 — New: the polarized frames (studio shots until on-model photos are ready)
+    ...(polarized.length
+      ? [
+          {
+            id: 'polarized',
+            panel: 'bg-[#1E2228]',
+            eyebrow: 'Just in · Polarized lenses',
+            title: (
+              <>
+                Less glare.
+                <br />
+                <span className="font-serif-editorial italic font-normal normal-case text-[#C8A96B]">
+                  More sky.
+                </span>
+              </>
+            ),
+            body: `Meet ${listNames(polarized.map((p) => p.name))}, our first polarized frames. Made to cut the glare off water, roads and glass.`,
+            priceLine: (
+              <>
+                <span className="text-[#F5EFE3] font-extrabold">From {formatPrice(polarizedFrom)}</span>
+                <span className="text-[#F5EFE3]/60"> · UV400 protected</span>
+              </>
+            ),
+            primary: { label: 'Shop Polarized', onClick: shopPolarized },
+            secondary: { label: `See ${polarized[0].name}`, onClick: () => openProductDetail(polarized[0]) },
+            badge: 'New',
+            images: polarized.slice(0, 2).map((p) => ({
+              src: angleShot(p.images),
+              srcSm: angleShot(p.images),
+              alt: `SORA ${p.name} polarized sunglasses`,
+              fit: 'contain' as const
+            }))
+          } as Slide
+        ]
+      : []),
+
+    // 3 — Signature / premium: HOSHI, new in Gold & Black
     ...(hoshi
       ? [
           {
@@ -139,7 +192,7 @@ export const HeroCarousel: React.FC = () => {
         ]
       : []),
 
-    // 3 — Value hero: ARASHI
+    // 4 — Value hero: ARASHI
     ...(arashi
       ? [
           {
@@ -244,10 +297,16 @@ export const HeroCarousel: React.FC = () => {
                 <div
                   className={`absolute inset-0 lg:left-auto lg:w-[54%] grid ${
                     s.images.length > 1 ? 'grid-cols-2 gap-0.5' : 'grid-cols-1'
-                  }`}
+                  } ${s.images.some((img) => img.fit === 'contain') ? 'bg-[#D8D8DA]' : ''}`}
                 >
                   {s.images.map((img) => (
-                    <picture key={img.src} className="relative block h-full w-full overflow-hidden">
+                    <picture
+                      key={img.src}
+                      className={`relative block h-full w-full overflow-hidden ${
+                        // Studio backdrop: wall colour above, pedestal colour below, so the photo edges disappear.
+                        img.fit === 'contain' ? 'bg-[linear-gradient(to_bottom,#E9E9EB_50%,#E1E1E3_50%)]' : ''
+                      }`}
+                    >
                       <source media="(min-width: 640px)" srcSet={img.src} />
                       <img
                         src={img.srcSm}
@@ -255,8 +314,11 @@ export const HeroCarousel: React.FC = () => {
                         loading={i === 0 ? 'eager' : 'lazy'}
                         fetchPriority={i === 0 ? 'high' : 'auto'}
                         draggable={false}
-                        style={{ objectPosition: img.position ?? 'center' }}
-                        className={`h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${
+                        style={img.position ? { objectPosition: img.position } : undefined}
+                        className={`h-full w-full ${
+                          // On phones the copy covers the lower half, so product shots sit near the top.
+                          img.fit === 'contain' ? 'object-contain object-[center_16%] lg:object-center' : 'object-cover'
+                        } transition-transform duration-[7000ms] ease-out ${
                           active ? 'scale-105' : 'scale-100'
                         }`}
                       />
@@ -378,7 +440,7 @@ export const HeroCarousel: React.FC = () => {
         <ul className="mt-2.5 sm:mt-3 grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2 text-[10.5px] sm:text-[11px] font-mono-tech uppercase tracking-wide text-[#2C211B]">
           {[
             { icon: <BadgeIndianRupee size={14} />, text: <>Frames from <b>{formatPrice(lowestPrice)}</b></> },
-            { icon: <Tag size={14} />, text: <>Any 2 for <b>{formatPrice(BUNDLE_TIERS[0].price)}</b>*</> },
+            { icon: <Tag size={14} />, text: <>Any 2 for <b>{formatPrice(BUNDLE_TIERS[0].price)}</b></> },
             { icon: <Truck size={14} />, text: <>Free shipping</> },
             { icon: <ShieldCheck size={14} />, text: <>UV400 protected</> }
           ].map((v, i) => (
@@ -391,9 +453,6 @@ export const HeroCarousel: React.FC = () => {
             </li>
           ))}
         </ul>
-        <p className="mt-1.5 text-center text-[10px] font-mono-tech uppercase tracking-wide text-[#6B7055]">
-          *Bundle offer valid on all frames except HOSHI
-        </p>
       </div>
     </section>
   );
