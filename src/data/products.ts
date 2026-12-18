@@ -25,6 +25,8 @@ export interface ProductVariant {
 // --------------------------------------------------
 // PRICING
 // Entry ₹1,299 · Core ₹1,499 · Hero ₹1,799
+// A product can set its own price outside these steps (AKATSUKI ₹2,199, YORU ₹1,699);
+// the tier then only decides whether it counts towards the bundle.
 // Bundle: any 2 Entry/Core frames for ₹2,499 (Hero is excluded).
 // --------------------------------------------------
 
@@ -65,6 +67,10 @@ export interface Product {
   shape?: string;
   frame?: string;
   lens?: string;
+  /** Shows a "Polarized" tag on the product card and product page. */
+  polarized?: boolean;
+  /** Shows a "New" tag on the product card and product page. Remove when it's no longer new. */
+  isNew?: boolean;
 
   images: string[];
   variants: ProductVariant[];
@@ -179,7 +185,7 @@ export const PRODUCTS: Product[] = [
         colorName: "Gold & Brown",
         colorHex: "#C8A96B",
         image: "/images-web/hoshi/hoshi-front.jpg",
-        stockQuantity: 4
+        stockQuantity: 2
         // Uses the product's images, description and lens above.
       },
       {
@@ -196,7 +202,7 @@ export const PRODUCTS: Product[] = [
           "/images-web/hoshi/hoshi-black-model-1.jpg",
 
         ],
-        stockQuantity: 5, // ← set the real count for the black variant
+        stockQuantity: 4,
         sku: "SORA-HS-001-BLK",
         lens: "Black",
         shortDescription:
@@ -218,7 +224,7 @@ export const PRODUCTS: Product[] = [
       "Hoshi (星) means star. Gold frame. Brown lens. Sharp angles, soft glow. ✦",
 
     inStock: true,
-    stockQuantity: 4,
+    stockQuantity: 2, // fallback; each colour sets its own count above
 
     unisex: true,
     weightGrams: 23,
@@ -398,7 +404,7 @@ export const PRODUCTS: Product[] = [
       "Arashi (嵐) means storm. Sage-green frame. Matching green lenses. Calm colour, storm-like attitude. ✦",
 
     inStock: true,
-    stockQuantity: 7,
+    stockQuantity: 3,
 
     unisex: true,
     weightGrams: 44,
@@ -457,10 +463,259 @@ export const PRODUCTS: Product[] = [
       "Yuhi (夕日) means sunset. Tortoiseshell tones. Warm brown lenses. A timeless kind of glow. ✦",
 
     inStock: true,
-    stockQuantity: 5,
+    stockQuantity: 2,
 
     unisex: true,
     weightGrams: 23,
+
+    isFeatured: true
+  },
+
+  // --------------------------------------------------
+  // NEW ARRIVALS
+  // --------------------------------------------------
+
+  // --------------------------------------------------
+  // HERO — AKATSUKI (暁) · THE DAWN
+  // --------------------------------------------------
+
+  {
+    id: "prod_akatsuki",
+    name: "AKATSUKI",
+    subtitle: "The Dawn",
+    pronunciation: "ah-KAHT-skee",
+    japaneseMeaning: "暁",
+    tagline: "First to the light.",
+
+    slug: "akatsuki",
+    isNew: true,
+    sku: "SORA-AK-006",
+
+    tier: "Hero",
+    price: 2199,
+
+    shape: "Shield Aviator",
+    frame: "Smoky dark acetate-style with gold accents",
+    lens: "Polarized brown gradient",
+    polarized: true,
+
+    images: [
+      "/images-web/akatsuki/akatsuki-front.jpg",
+      "/images-web/akatsuki/akatsuki-side.jpg",
+      "/images-web/akatsuki/akatsuki-cross.jpg"
+    ],
+    variants: [
+      {
+        id: "v_akatsuki_smokeBrown",
+        name: "Smoke Frame & Brown Gradient Lens",
+        colorName: "Smoke & Brown",
+        colorHex: "#3A3533",
+        image: "/images-web/akatsuki/akatsuki-front.jpg"
+      }
+    ],
+
+    shortDescription:
+      "A bold shield aviator in a smoky dark frame with polarized brown-gradient lenses and a touch of gold at the temples. Sweeping in shape, clear in vision.",
+
+    description:
+      "Inspired by the first light of daybreak, Akatsuki brings a bold, forward-looking energy to everyday dressing.\n\nIt works from early-morning drives to long beach days, and from city glare to open roads under a wide sky.\n\nOne sweeping shield lens under a flat, confident brow line, in a smoky dark frame finished with slim gold accents at the temples. The polarized lenses fade from deep brown to soft light, like the sky just before sunrise, and cut the glare off water, glass and tarmac. Striking in shape, sharp in clarity, Akatsuki is made for the days that start early and the moments you want to see clearly.\n\nSome mornings are worth waking up for. Akatsuki is one of them.",
+
+    reelCaption:
+      "Akatsuki (暁) means dawn. Shield aviator. Brown gradient, polarized. First light, no glare. ✦",
+
+    inStock: true,
+    stockQuantity: 4,
+
+    unisex: true,
+
+    isFeatured: true
+  },
+
+  // --------------------------------------------------
+  // HERO — TSUKI (月) · THE MOON
+  // --------------------------------------------------
+
+  {
+    id: "prod_tsuki",
+    name: "TSUKI",
+    subtitle: "The Moon",
+    pronunciation: "TSOO-kee",
+    japaneseMeaning: "月",
+    tagline: "Cool, calm, quietly sharp.",
+
+    slug: "tsuki",
+    isNew: true,
+    sku: "SORA-TK-007",
+
+    tier: "Hero",
+    price: TIER_PRICES.Hero,
+
+    shape: "Hexagonal",
+    frame: "Brushed silver-toned metal",
+    lens: "Smoke grey",
+
+    images: [
+      "/images-web/tsuki/tsuki-silver-front.jpg",
+      "/images-web/tsuki/tsuki-silver-side.jpg",
+      "/images-web/tsuki/tsuki-silver-cross.jpg"
+    ],
+    variants: [
+      {
+        id: "v_tsuki_silver",
+        name: "Silver Frame & Grey Lens",
+        colorName: "Silver",
+        colorHex: "#BDBDBA",
+        image: "/images-web/tsuki/tsuki-silver-front.jpg",
+        stockQuantity: 3,
+        sku: "SORA-TK-007-SLV"
+        // Default colour. Uses the product's images and description below.
+      },
+      {
+        id: "v_tsuki_matteBlack",
+        name: "Matte Black Frame & Grey Lens",
+        colorName: "Matte Black",
+        colorHex: "#1F1F1F",
+        image: "/images-web/tsuki/tsuki-black-front.jpg",
+        images: [
+          "/images-web/tsuki/tsuki-black-front.jpg",
+          "/images-web/tsuki/tsuki-black-side.jpg",
+          "/images-web/tsuki/tsuki-black-cross.jpg"
+        ],
+        stockQuantity: 3,
+        frame: "Matte black metal",
+        shortDescription:
+          "A hexagonal frame in matte black metal with smoke-grey lenses, cool and precise like moonlight. Clean in line, calm in presence.",
+        description:
+          "Inspired by the quiet glow of the moon on a dark night, Tsuki brings a cool, composed edge to everyday dressing.\n\nIt works from bright city afternoons to rooftop evenings, and from weekday commutes to weekend escapes.\n\nFine matte black metal shaped into clean hexagonal lines, with smoke-grey lenses, ridged detailing at the bridge and temples, and adjustable nose pads for an easy fit. Precise in its angles, calm in its presence, Tsuki is made for the days you want to look sharp without saying a word.\n\nThe moon never competes with the sun. Tsuki doesn't need to either.",
+        reelCaption:
+          "Tsuki (月) in matte black. Hexagonal metal frame. Smoke-grey lenses. Cool, calm, quietly sharp. ✦"
+      }
+    ],
+
+    shortDescription:
+      "A hexagonal frame in brushed silver metal with smoke-grey lenses, cool and precise like moonlight. Clean in line, calm in presence.",
+
+    description:
+      "Inspired by the quiet, silver glow of the moon, Tsuki brings a cool, composed edge to everyday dressing.\n\nIt works from bright city afternoons to rooftop evenings, and from weekday commutes to weekend escapes.\n\nFine brushed silver metal shaped into clean hexagonal lines, with smoke-grey lenses, ridged detailing at the bridge and temples, and adjustable nose pads for an easy fit. Precise in its angles, calm in its presence, Tsuki is made for the days you want to look sharp without saying a word.\n\nThe moon never competes with the sun. Tsuki doesn't need to either.",
+
+    reelCaption:
+      "Tsuki (月) means moon. Hexagonal metal frame in silver. Smoke-grey lenses. Moonlight, made to wear. ✦",
+
+    inStock: true,
+    stockQuantity: 3, // fallback; each colour sets its own count below
+
+    unisex: true,
+
+    isFeatured: true
+  },
+
+  // --------------------------------------------------
+  // CORE — YORU (夜) · THE NIGHT
+  // --------------------------------------------------
+
+  {
+    id: "prod_yoru",
+    name: "YORU",
+    subtitle: "The Night",
+    pronunciation: "YOH-roo",
+    japaneseMeaning: "夜",
+    tagline: "Keep it low-key.",
+
+    slug: "yoru",
+    isNew: true,
+    sku: "SORA-YR-008",
+
+    tier: "Core",
+    price: 1699,
+
+    shape: "Rectangular",
+    frame: "Glossy black acetate-style",
+    lens: "Polarized smoke grey",
+    polarized: true,
+
+    images: [
+      "/images-web/yoru/yoru-front.jpg",
+      "/images-web/yoru/yoru-side.jpg",
+      "/images-web/yoru/yoru-cross.jpg"
+    ],
+    variants: [
+      {
+        id: "v_yoru_black",
+        name: "Black Frame & Grey Lens",
+        colorName: "Black",
+        colorHex: "#111111",
+        image: "/images-web/yoru/yoru-front.jpg"
+      }
+    ],
+
+    shortDescription:
+      "Slim rectangular lenses in a bold, glossy black frame, with polarized smoke-grey lenses. Low-key in colour, sharp in attitude.",
+
+    description:
+      "Inspired by the cool, quiet mood of the night, Yoru brings an understated, effortless edge to everyday dressing.\n\nIt works from sun-bright commutes to long drives, and from late lunches to golden-hour walks that run into the evening.\n\nNarrow rectangular lenses set in a thick, high-shine black frame with wide temples, so the look stays slim while the frame does the talking. The polarized smoke-grey lenses cut the glare off roads, water and glass. Dark in tone, sharp in attitude, Yoru is made for the days you'd rather keep things low-key and still be the one people notice.\n\nSome of the best stories start after dark. Yoru is one of them.",
+
+    reelCaption:
+      "Yoru (夜) means night. Slim rectangle. Glossy black. Polarized smoke-grey lenses. Low-key, sharp edge. ✦",
+
+    inStock: true,
+    stockQuantity: 3,
+
+    unisex: true,
+
+    isFeatured: true
+  },
+
+  // --------------------------------------------------
+  // ENTRY — KUMO (雲) · THE CLOUD
+  // --------------------------------------------------
+
+  {
+    id: "prod_kumo",
+    name: "KUMO",
+    subtitle: "The Cloud",
+    pronunciation: "KOO-moh",
+    japaneseMeaning: "雲",
+    tagline: "Go where the day takes you.",
+
+    slug: "kumo",
+    isNew: true,
+    sku: "SORA-KM-009",
+
+    tier: "Entry",
+    price: TIER_PRICES.Entry,
+
+    shape: "Aviator",
+    frame: "Translucent smoke-grey plastic",
+    lens: "Plum-to-rose gradient",
+
+    images: [
+      "/images-web/kumo/kumo-front.jpg",
+      "/images-web/kumo/kumo-side.jpg",
+      "/images-web/kumo/kumo-cross.jpg"
+    ],
+    variants: [
+      {
+        id: "v_kumo_smoke",
+        name: "Smoke Grey Frame & Plum Gradient Lens",
+        colorName: "Smoke Grey",
+        colorHex: "#8C8986",
+        image: "/images-web/kumo/kumo-front.jpg"
+      }
+    ],
+
+    shortDescription:
+      "A double-bridge aviator in translucent smoke-grey with soft plum-to-rose gradient lenses. Relaxed in shape, carefree in spirit, and made for every day.",
+
+    description:
+      "Inspired by clouds drifting across an open sky, Kumo brings a relaxed, carefree feel to everyday dressing.\n\nIt works from campus mornings to weekend markets, and from beach days to spontaneous road trips.\n\nThe timeless double-bridge aviator, reworked in a translucent smoke-grey frame with etched chevron detailing along the temples. Gradient lenses fade from deep plum to soft rose, like a cloudy sky catching the evening light. Familiar in shape, laid-back in spirit, Kumo is made for the days you want to throw something on and simply go.\n\nSome days are best left unplanned. Kumo is one of them.",
+
+    reelCaption:
+      "Kumo (雲) means cloud. Smoke-grey aviator. Plum-to-rose gradient lenses. Easy, everyday, carefree. ✦",
+
+    inStock: true,
+    stockQuantity: 4,
+
+    unisex: true,
 
     isFeatured: true
   }

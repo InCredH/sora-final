@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../data/products';
-import { ArrowRight, Sparkles, Waves, Wind, CloudLightning, Sunset } from 'lucide-react';
+import { ArrowRight, Sparkles, Waves, Wind, CloudLightning, Sunset, Sunrise, Moon, MoonStar, Cloud } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
   const { setCurrentView, openProductDetail, formatPrice } = useShop();
@@ -12,7 +12,11 @@ export const HeroSection: React.FC = () => {
     prod_nagi: <Waves size={13} />,
     prod_aozora: <Wind size={13} />,
     prod_arashi: <CloudLightning size={13} />,
-    prod_yuhi: <Sunset size={13} />
+    prod_yuhi: <Sunset size={13} />,
+    prod_akatsuki: <Sunrise size={13} />,
+    prod_tsuki: <Moon size={13} />,
+    prod_yoru: <MoonStar size={13} />,
+    prod_kumo: <Cloud size={13} />
   };
 
   const frameProducts = PRODUCTS;
@@ -35,10 +39,10 @@ export const HeroSection: React.FC = () => {
 
   const marqueeItems = [
     'SORA · SEE YOUR WAY',
+    'NEW: POLARIZED FRAMES',
     'UV400 PROTECTED',
     'FREE SHIPPING',
-    'ANY 2 FOR ₹2,499*',
-    '*EXCEPT HOSHI',
+    'ANY 2 FOR ₹2,499',
     'MADE FOR EVERY MOOD',
     'SORA ON YOU'
   ];

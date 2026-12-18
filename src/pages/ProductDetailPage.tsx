@@ -273,7 +273,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ onOpenPoli
               {/* Meaning & Shape */}
               <div className="flex items-center justify-between text-[11px] font-mono-tech tracking-wider text-[#6B7055] uppercase">
                 <span className="font-bold">{product.japaneseMeaning} · {product.pronunciation}</span>
-                {product.shape && <span className="text-[#C8A96B] font-bold">{product.shape}</span>}
+                <span className="flex items-center gap-2">
+                  {product.isNew && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#C8A96B] text-[#2C211B] text-[10px] font-bold tracking-wide">
+                      NEW
+                    </span>
+                  )}
+                  {product.polarized && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#2C211B] text-[#F5EFE3] text-[10px] font-bold tracking-wide">
+                      POLARIZED
+                    </span>
+                  )}
+                  {product.shape && <span className="text-[#C8A96B] font-bold">{product.shape}</span>}
+                </span>
               </div>
 
               {/* Title & Price */}

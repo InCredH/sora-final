@@ -17,9 +17,9 @@ export const Navbar: React.FC = () => {
 
   const OFFERS = [
     {
-      title: 'NEW: HOSHI IN GOLD & BLACK',
+      title: 'NEW: POLARIZED FRAMES',
       code: null,
-      tag: 'JUST IN'
+      tag: 'AKATSUKI & YORU'
     },
     {
       title: 'SUNGLASSES FROM ₹1,299 · FREE SHIPPING',
@@ -27,7 +27,7 @@ export const Navbar: React.FC = () => {
       tag: 'EVERY ORDER'
     },
     {
-      title: 'ANY 2 FOR ₹2,499* · *EXCEPT HOSHI',
+      title: 'ANY 2 FOR ₹2,499',
       code: null,
       tag: 'NO CODE NEEDED'
     }

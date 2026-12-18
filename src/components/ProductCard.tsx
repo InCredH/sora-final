@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Product, ProductVariant, BUNDLE_TIERS, isBundleEligible, isLowStock, withVariant } from '../data/products';
+import { Product, ProductVariant, BUNDLE_TIERS, isBundleEligible, isLowStock, isProductInStock, withVariant } from '../data/products';
 import { useShop } from '../context/ShopContext';
 import { StarRating } from './StarRating';
 import { getRatingSummary } from '../data/reviews';
@@ -20,6 +20,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, editorialMode
   // Product as seen with the selected colour (its own images & stock).
   const view = withVariant(product, selectedVariant);
   const images = view.images;
+  // Every colour sold out: the whole card is shown in black & white.
+  const soldOut = !isProductInStock(product);
 
   // Auto-cycle through product images with smooth continuous cross-fade on hover
   useEffect(() => {
@@ -56,6 +58,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, editorialMode
         setHoverImageIndex(0);
       }}
       className={`group relative flex flex-col cursor-pointer transition-all duration-500 ease-out hover-lift rounded-2xl ${
+        soldOut ? 'grayscale opacity-75' : ''
+      } ${
         editorialMode ? 'bg-white p-2.5 sm:p-3 border border-[#2C211B]/10 hover:border-[#861F3A]/40 shadow-sm' : 'p-2'
       }`}
     >
@@ -64,12 +68,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, editorialMode
         
         {/* Badges & Discount Percentage — Perfectly Inset & Aligned */}
         <div className="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1 items-start pointer-events-none">
+          {product.isNew && (
+            <span className="text-[10px] font-mono-tech tracking-normal px-2 py-0.5 uppercase rounded-md bg-[#C8A96B] text-[#2C211B] font-bold shadow-md">
+              NEW
+            </span>
+          )}
           {isBundleEligible(product) &&
             BUNDLE_TIERS.map((t) => (
               <span key={t.size} className="text-[10px] font-mono-tech tracking-normal px-2 py-0.5 uppercase rounded-md bg-[#861F3A] text-white font-bold shadow-md">
                 {t.label}
               </span>
             ))}
+          {product.polarized && (
+            <span className="text-[10px] font-mono-tech tracking-normal px-2 py-0.5 uppercase rounded-md bg-[#2C211B] text-[#F5EFE3] font-bold shadow-md">
+              POLARIZED
+            </span>
+          )}
           {!view.inStock && (
             <span className="text-[10px] font-mono-tech tracking-normal px-2 py-0.5 uppercase bg-[#2C211B]/85 text-[#F5EFE3] rounded-md font-semibold shadow-md">
               SOLD OUT

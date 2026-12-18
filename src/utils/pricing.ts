@@ -20,7 +20,7 @@ export interface BundleBreakdown {
   bundleDiscount: number;
   /** Full-price value of the frames that went into bundles. */
   bundledValue: number;
-  /** Eligible frames in the bag (everything except HOSHI). */
+  /** Eligible frames in the bag (everything except the Hero tier). */
   eligibleUnits: number;
   /** Eligible frames left over that are not in a bundle. */
   unpairedEligibleUnits: number;
