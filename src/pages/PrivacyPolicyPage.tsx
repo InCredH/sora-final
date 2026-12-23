@@ -135,7 +135,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             </div>
             <div className="space-y-3 text-sm text-[#2C211B]/80 leading-relaxed">
               <p>Your bag is saved in your browser&rsquo;s local storage, so it is still there if you close the page and come back. We also remember your privacy choice. This stays on your device and is not sent to us.</p>
-              <p><strong>Meta Pixel (optional):</strong> this only loads if you tap Accept. It sets Meta cookies and tells Meta which pages and frames you view, what you add to your bag, the bag&rsquo;s value and when you tap to check out, along with technical details such as your IP address and browser. We never send Meta your name, address, city or pincode through it.</p>
+              <p><strong>Meta Pixel (optional):</strong> this only loads if you tap Accept, and stays off if you choose Essential only. It sets Meta cookies and tells Meta which pages and frames you view, what you add to your bag, the bag&rsquo;s value and when you tap to check out, along with technical details such as your IP address and browser. We never send Meta your name, address, city or pincode through it.</p>
               {isPixelConfigured && (
                 <button
                   type="button"
@@ -145,6 +145,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                   Change my choice
                 </button>
               )}
+              <p><strong>Ad links:</strong> if you open our site from one of our ads, we remember which ad it was until you close the tab. If you order, we add it to your WhatsApp message as a short line such as &ldquo;Ref: ad-kumo&rdquo;. You can delete that line before you send it.</p>
               <p>Our fonts are loaded from Google Fonts, so your browser connects to Google&rsquo;s servers to download them.</p>
             </div>
           </section>
