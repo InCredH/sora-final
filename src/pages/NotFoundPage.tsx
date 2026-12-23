@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
 import { ArrowLeft, Compass, ShoppingBag, BookOpen } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { LISTED_PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 
 export const NotFoundPage: React.FC = () => {
@@ -12,7 +12,7 @@ export const NotFoundPage: React.FC = () => {
     document.title = 'Page Not Found | SORA (空)';
   }, []);
 
-  const recommendedProducts = PRODUCTS.slice(0, 3);
+  const recommendedProducts = LISTED_PRODUCTS.slice(0, 3);
 
   return (
     <div className="w-full min-h-screen bg-[#F5EFE3] text-[#2C211B] py-8 sm:py-24 px-4 sm:px-6 lg:px-8">

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
-import { PRODUCTS, Product } from '../data/products';
+import { LISTED_PRODUCTS, Product } from '../data/products';
 import { Search, X, ArrowRight, Sparkles } from 'lucide-react';
 
 export const SearchModal: React.FC = () => {
@@ -31,7 +31,7 @@ export const SearchModal: React.FC = () => {
 
   const query = searchQuery.toLowerCase().trim();
   const searchResults: Product[] = query
-    ? PRODUCTS.filter((p) => {
+    ? LISTED_PRODUCTS.filter((p) => {
         return (
           p.name.toLowerCase().includes(query) ||
           p.subtitle.toLowerCase().includes(query) ||

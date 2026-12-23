@@ -89,6 +89,9 @@ export interface Product {
 
   isFeatured?: boolean;
   isEditorialHero?: boolean;
+  /** Set true to take the frame off the shop, search, home page and "you may also like".
+   *  Its data stays, so old links and Seen in SORA posts still open it. */
+  hidden?: boolean;
 }
 
 // Shareable link for a product page, e.g. "#product/hoshi/gold-black".
@@ -289,7 +292,8 @@ export const PRODUCTS: Product[] = [
     unisex: true,
     weightGrams: 44,
 
-    isFeatured: true
+    isFeatured: true,
+    hidden: true // sold out: off the shop and home page
   },
 
   // --------------------------------------------------
@@ -502,7 +506,10 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images-web/akatsuki/akatsuki-front.jpg",
       "/images-web/akatsuki/akatsuki-side.jpg",
-      "/images-web/akatsuki/akatsuki-cross.jpg"
+      "/images-web/akatsuki/akatsuki-cross.jpg",
+      "/images-web/akatsuki/akatsuki-model-1.jpg",
+      "/images-web/akatsuki/akatsuki-model-2.jpg",
+      "/images-web/akatsuki/akatsuki-model-3.jpg"
     ],
     variants: [
       {
@@ -557,7 +564,9 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images-web/tsuki/tsuki-silver-front.jpg",
       "/images-web/tsuki/tsuki-silver-side.jpg",
-      "/images-web/tsuki/tsuki-silver-cross.jpg"
+      "/images-web/tsuki/tsuki-silver-cross.jpg",
+      "/images-web/tsuki/tsuki-silver-model-1.jpg",
+      "/images-web/tsuki/tsuki-silver-model-2.jpg"
     ],
     variants: [
       {
@@ -579,7 +588,9 @@ export const PRODUCTS: Product[] = [
         images: [
           "/images-web/tsuki/tsuki-black-front.jpg",
           "/images-web/tsuki/tsuki-black-side.jpg",
-          "/images-web/tsuki/tsuki-black-cross.jpg"
+          "/images-web/tsuki/tsuki-black-cross.jpg",
+          "/images-web/tsuki/tsuki-black-model-1.jpg",
+          "/images-web/tsuki/tsuki-black-model-2.jpg"
         ],
         stockQuantity: 3,
         frame: "Matte black metal",
@@ -636,7 +647,8 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images-web/yoru/yoru-front.jpg",
       "/images-web/yoru/yoru-side.jpg",
-      "/images-web/yoru/yoru-cross.jpg"
+      "/images-web/yoru/yoru-cross.jpg",
+      "/images-web/yoru/yoru-model-1.jpg"
     ],
     variants: [
       {
@@ -691,7 +703,9 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images-web/kumo/kumo-front.jpg",
       "/images-web/kumo/kumo-side.jpg",
-      "/images-web/kumo/kumo-cross.jpg"
+      "/images-web/kumo/kumo-cross.jpg",
+      "/images-web/kumo/kumo-model-1.jpg",
+      "/images-web/kumo/kumo-model-2.jpg"
     ],
     variants: [
       {
@@ -721,6 +735,9 @@ export const PRODUCTS: Product[] = [
   }
 
 ];
+
+/** The frames shown to shoppers: everything except products marked `hidden`. */
+export const LISTED_PRODUCTS: Product[] = PRODUCTS.filter((p) => !p.hidden);
 
 // --------------------------------------------------
 // PRODUCT INFORMATION SECTIONS

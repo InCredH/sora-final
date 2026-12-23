@@ -3,8 +3,8 @@ import { ArrowRight, Car, ShieldCheck, Waves } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { BUNDLE_TIERS, PRODUCTS, isBundleEligible, isProductInStock } from '../data/products';
 
-/* Home page spotlight for the polarized frames. Uses the studio product shots
-   (no on-model photos yet): front view, switching to the angled view on hover. */
+/* Home page spotlight for the polarized frames: the studio front view, switching
+   to an on-model photo on hover (or the angled studio view if there is none). */
 
 const polarized = PRODUCTS.filter((p) => p.polarized);
 
@@ -88,7 +88,10 @@ export const PolarizedSpotlight: React.FC = () => {
             <div className={`grid gap-2.5 sm:gap-4 ${polarized.length > 1 ? 'grid-cols-2' : 'grid-cols-1 max-w-sm'}`}>
               {polarized.map((p) => {
                 const front = p.images[0];
-                const angle = p.images.find((src) => /cross/.test(src)) ?? p.images[1];
+                const angle =
+                  p.images.find((src) => /model/.test(src)) ??
+                  p.images.find((src) => /cross/.test(src)) ??
+                  p.images[1];
                 const inStock = isProductInStock(p);
                 return (
                   <button
@@ -114,7 +117,9 @@ export const PolarizedSpotlight: React.FC = () => {
                           alt=""
                           aria-hidden="true"
                           loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
+                          className={`absolute inset-0 h-full w-full object-cover ${
+                            /model/.test(angle) ? 'object-[center_25%]' : ''
+                          } opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105`}
                         />
                       )}
                       <span className="absolute top-2 left-2 sm:top-3 sm:left-3 rounded-md bg-[#2C211B] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-mono-tech font-bold uppercase tracking-wide text-[#F5EFE3] shadow-md">

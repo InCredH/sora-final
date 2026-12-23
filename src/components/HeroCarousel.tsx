@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, Tag, Truck, ShieldCheck, BadgeIndianRupee } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { PRODUCTS, BUNDLE_TIERS, isBundleEligible, isProductInStock } from '../data/products';
+import { PRODUCTS, LISTED_PRODUCTS, BUNDLE_TIERS, isBundleEligible, isProductInStock } from '../data/products';
 
 /* ------------------------------------------------------------------ */
 /* Data derived from the catalogue, so prices/names never go stale.   */
@@ -11,13 +11,20 @@ const arashi = PRODUCTS.find((p) => p.id === 'prod_arashi');
 const polarized = PRODUCTS.filter((p) => p.polarized);
 const polarizedFrom = polarized.length ? Math.min(...polarized.map((p) => p.price)) : 0;
 const listNames = (names: string[]) => names.join(', ').replace(/, ([^,]*)$/, ' & $1');
-const angleShot = (images: string[]) => images.find((src) => /cross/.test(src)) ?? images[0];
 const hoshiBlack =
   hoshi?.variants.find((v) => /black/i.test(v.colorName)) ?? hoshi?.variants[0];
+const tsuki = PRODUCTS.find((p) => p.id === 'prod_tsuki');
+const tsukiBlack = tsuki?.variants.find((v) => /black/i.test(v.colorName));
+// First on-model photo in a gallery, if the frame has been shot on a model.
+const modelShot = (images?: string[]) => images?.find((src) => /model/.test(src));
+const tsukiShots = [
+  { src: modelShot(tsuki?.images), colour: 'brushed silver', position: 'center 40%' },
+  { src: modelShot(tsukiBlack?.images), colour: 'matte black', position: 'center 25%' }
+].filter((s): s is { src: string; colour: string; position: string } => Boolean(s.src));
 
 // Only frames you can actually buy right now.
-const eligible = PRODUCTS.filter((p) => isBundleEligible(p) && isProductInStock(p));
-const lowestPrice = Math.min(...PRODUCTS.map((p) => p.price));
+const eligible = LISTED_PRODUCTS.filter((p) => isBundleEligible(p) && isProductInStock(p));
+const lowestPrice = Math.min(...LISTED_PRODUCTS.map((p) => p.price));
 // Biggest saving from a single bundle of the priciest eligible frames.
 const maxBundleSaving = Math.max(
   ...BUNDLE_TIERS.map((t) => {
@@ -98,10 +105,10 @@ export const HeroCarousel: React.FC = () => {
       badge: `Frames from ${formatPrice(lowestPrice)}`,
       images: [
         {
-          src: '/images/hero/nagi-model-1.jpg',
-          srcSm: '/images/hero/nagi-model-1-sm.jpg',
-          alt: 'Model wearing SORA NAGI sunglasses',
-          position: 'center 25%'
+          src: '/images-web/kumo/kumo-model-2.jpg',
+          srcSm: '/images-web/kumo/kumo-model-2.jpg',
+          alt: 'Model wearing SORA KUMO smoke-grey aviator sunglasses',
+          position: 'center 30%'
         },
         {
           src: '/images/hero/yuhi-model-1.jpg',
@@ -112,7 +119,46 @@ export const HeroCarousel: React.FC = () => {
       ]
     },
 
-    // 2 — New: the polarized frames (studio shots until on-model photos are ready)
+    // 2 — New: TSUKI in both finishes
+    ...(tsuki && tsukiShots.length && isProductInStock(tsuki)
+      ? [
+          {
+            id: 'tsuki',
+            panel: 'bg-[#212B35]',
+            eyebrow: `New in · ${tsuki.japaneseMeaning} ${tsuki.subtitle}`,
+            title: (
+              <>
+                TSUKI,
+                <br />
+                <span className="font-serif-editorial italic font-normal normal-case text-[#C9D3DD]">
+                  {tsukiBlack ? 'in silver & black.' : 'moonlight to wear.'}
+                </span>
+              </>
+            ),
+            body: 'Clean hexagonal lines in fine metal, with smoke-grey lenses and ridged detailing at the bridge. Cool, calm, quietly sharp.',
+            priceLine: (
+              <>
+                <span className="text-[#F5EFE3] font-extrabold">{formatPrice(tsuki.price)}</span>
+                {tsukiBlack && <span className="text-[#F5EFE3]/60"> · Brushed silver or matte black</span>}
+              </>
+            ),
+            primary: { label: 'Shop TSUKI', onClick: () => openProductDetail(tsuki, tsuki.variants[0]?.id) },
+            ...(tsukiBlack
+              ? { secondary: { label: 'See Matte Black', onClick: () => openProductDetail(tsuki, tsukiBlack.id) } }
+              : {}),
+            badge: 'New',
+            images: tsukiShots.map((s) => ({
+              src: s.src,
+              srcSm: s.src,
+              alt: `Model wearing SORA TSUKI hexagonal sunglasses in ${s.colour}`,
+              position: s.position
+            }))
+          } as Slide
+        ]
+      : []),
+
+    // 3 — New: the polarized frames. One wide AKATSUKI shot rather than two close-ups
+    //     (AKATSUKI and YORU were shot on the same model, so side by side they looked alike).
     ...(polarized.length
       ? [
           {
@@ -138,17 +184,19 @@ export const HeroCarousel: React.FC = () => {
             primary: { label: 'Shop Polarized', onClick: shopPolarized },
             secondary: { label: `See ${polarized[0].name}`, onClick: () => openProductDetail(polarized[0]) },
             badge: 'New',
-            images: polarized.slice(0, 2).map((p) => ({
-              src: angleShot(p.images),
-              srcSm: angleShot(p.images),
-              alt: `SORA ${p.name} polarized sunglasses`,
-              fit: 'contain' as const
-            }))
+            images: [
+              {
+                src: '/images-web/akatsuki/akatsuki-model-3.jpg',
+                srcSm: '/images-web/akatsuki/akatsuki-model-3.jpg',
+                alt: 'Model wearing SORA AKATSUKI polarized shield aviator sunglasses',
+                position: 'center 30%'
+              }
+            ]
           } as Slide
         ]
       : []),
 
-    // 3 — Signature / premium: HOSHI, new in Gold & Black
+    // 4 — Signature / premium: HOSHI, new in Gold & Black
     ...(hoshi
       ? [
           {
@@ -192,7 +240,7 @@ export const HeroCarousel: React.FC = () => {
         ]
       : []),
 
-    // 4 — Value hero: ARASHI
+    // 5 — Value hero: ARASHI
     ...(arashi
       ? [
           {

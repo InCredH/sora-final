@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useShop } from '../context/ShopContext';
-import { PRODUCTS } from '../data/products';
+import { LISTED_PRODUCTS } from '../data/products';
 import { ArrowRight, Sparkles, Waves, Wind, CloudLightning, Sunset, Sunrise, Moon, MoonStar, Cloud } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
@@ -19,7 +19,7 @@ export const HeroSection: React.FC = () => {
     prod_kumo: <Cloud size={13} />
   };
 
-  const frameProducts = PRODUCTS;
+  const frameProducts = LISTED_PRODUCTS;
 
   const [activeFrameIndex, setActiveFrameIndex] = useState(0);
 
