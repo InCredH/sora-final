@@ -4,6 +4,7 @@ import { X, Minus, Plus, ShoppingBag, ArrowRight, Trash2, Tag, CheckCircle2 } fr
 import { buildEnquiryMessage, openWhatsAppEnquiry, type PaymentMethod } from '../utils/whatsappEnquiry';
 import { BUNDLE_TIERS, isBundleEligible } from '../data/products';
 import { describeBundles } from '../utils/pricing';
+import { trackCheckout } from '../utils/metaPixel';
 
 interface CartDrawerProps {
   onOpenPolicy: (key: string) => void;
@@ -110,6 +111,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenPolicy }) => {
       customerPincode,
     });
     setLastEnquiryMessage(message);
+    trackCheckout(cart, finalTotal);
     openWhatsAppEnquiry(message);
     setOrderConfirmed(true);
   };

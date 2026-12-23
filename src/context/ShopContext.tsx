@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, ProductVariant, PRODUCTS, withVariant, productHash, findProductFromHash } from '../data/products';
 import { calculateBundle, AppliedBundle } from '../utils/pricing';
+import { trackAddToCart, trackPage } from '../utils/metaPixel';
 
 export interface CartItem {
   id: string; // unique item key: productId + variantId
@@ -163,6 +164,12 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => window.removeEventListener('hashchange', handleHashRoute);
   }, []);
 
+  // Meta Pixel page views. The short wait skips the brief 'home' state before a product link opens.
+  useEffect(() => {
+    const timer = setTimeout(() => trackPage(currentView === 'pdp' ? selectedProduct : null), 100);
+    return () => clearTimeout(timer);
+  }, [currentView, selectedProduct]);
+
   // Cart
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
@@ -255,6 +262,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ];
     });
 
+    trackAddToCart({ product, variant: selectedVariant, quantity });
     showToast(`Added ${product.name} to Bag`);
     setIsCartOpen(true);
   };
