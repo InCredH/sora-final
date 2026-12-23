@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
 import { ArrowLeft, Shield, Mail } from 'lucide-react';
+import { isPixelConfigured, openAdChoice } from '../utils/metaPixel';
 
 export const PrivacyPolicyPage: React.FC = () => {
   const { setCurrentView } = useShop();
@@ -50,7 +51,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4 text-[11px] font-mono-tech text-[#2C211B]/70">
             <span className="bg-[#FAF7F0] px-3 py-1 rounded-md border border-[#2C211B]/10">
-              LAST UPDATED: NOVEMBER 2026
+              LAST UPDATED: DECEMBER 2026
             </span>
             <span className="bg-[#FAF7F0] px-3 py-1 rounded-md border border-[#2C211B]/10">
               JURISDICTION: INDIA (DPDP ACT 2023)
@@ -71,12 +72,13 @@ export const PrivacyPolicyPage: React.FC = () => {
               </h2>
             </div>
             <div className="space-y-3 text-sm text-[#2C211B]/80 leading-relaxed">
-              <p>We only collect what we need to deliver your order:</p>
+              <p>To deliver your order, we collect:</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li><strong>Delivery details:</strong> your name, address, city and pincode. You type these in your bag and they are sent to us in your WhatsApp order message.</li>
                 <li><strong>Your WhatsApp number and name:</strong> we see these when you message us.</li>
                 <li><strong>Your order:</strong> the frames, colours, quantities and price.</li>
                 <li><strong>Emails:</strong> if you email us, your email address and message.</li>
+                <li><strong>Shopping activity, only if you accept:</strong> the pages and frames you view, what you add to your bag, and when you tap to check out. See section 04.</li>
               </ul>
               <p>This website never asks for your card or bank details. You can choose Cash on Delivery or online payment. If you choose online payment, we send you a Razorpay link on WhatsApp; you pay on Razorpay&rsquo;s secure page (UPI, card or netbanking), and we never see your card or bank details.</p>
             </div>
@@ -96,6 +98,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <li>To confirm your order, arrange payment and deliver it to you.</li>
                 <li>To contact you about your order, including cancellations, refunds and damage claims.</li>
                 <li>To keep basic records of sales, as required by Indian tax law.</li>
+                <li>If you accept, to see which ads lead to visits and orders, and to show SORA ads to people likely to be interested.</li>
               </ul>
               <p>We don't send you marketing messages unless you ask us to.</p>
             </div>
@@ -111,11 +114,12 @@ export const PrivacyPolicyPage: React.FC = () => {
               </h2>
             </div>
             <div className="space-y-3 text-sm text-[#2C211B]/80 leading-relaxed">
-              <p>We never sell, rent or trade your information. We only share it where needed to complete your order:</p>
+              <p>We never sell, rent or trade your information. We only share it where needed to complete your order, or for ads if you accept:</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li><strong>Our delivery partner</strong> receives your name, address and phone number so they can deliver your parcel.</li>
                 <li><strong>Razorpay</strong> processes online payments, under Razorpay&rsquo;s own privacy policy.</li>
                 <li><strong>WhatsApp</strong> (owned by Meta) carries your order messages, under WhatsApp&rsquo;s own privacy policy.</li>
+                <li><strong>Meta</strong> (Facebook and Instagram) receives your shopping activity through the Meta Pixel, only if you accept, under Meta&rsquo;s own privacy policy.</li>
               </ul>
             </div>
           </section>
@@ -130,8 +134,18 @@ export const PrivacyPolicyPage: React.FC = () => {
               </h2>
             </div>
             <div className="space-y-3 text-sm text-[#2C211B]/80 leading-relaxed">
-              <p>Your bag is saved in your browser&rsquo;s local storage, so it is still there if you close the page and come back. We also remember that you&rsquo;ve seen our privacy notice. This stays on your device and is not sent to us.</p>
-              <p>We don&rsquo;t use advertising cookies, tracking pixels or analytics. Our fonts are loaded from Google Fonts, so your browser connects to Google&rsquo;s servers to download them.</p>
+              <p>Your bag is saved in your browser&rsquo;s local storage, so it is still there if you close the page and come back. We also remember your privacy choice. This stays on your device and is not sent to us.</p>
+              <p><strong>Meta Pixel (optional):</strong> this only loads if you tap Accept. It sets Meta cookies and tells Meta which pages and frames you view, what you add to your bag, the bag&rsquo;s value and when you tap to check out, along with technical details such as your IP address and browser. We never send Meta your name, address, city or pincode through it.</p>
+              {isPixelConfigured && (
+                <button
+                  type="button"
+                  onClick={openAdChoice}
+                  className="font-semibold underline hover:text-[#861F3A] cursor-pointer"
+                >
+                  Change my choice
+                </button>
+              )}
+              <p>Our fonts are loaded from Google Fonts, so your browser connects to Google&rsquo;s servers to download them.</p>
             </div>
           </section>
 
