@@ -1,6 +1,7 @@
 import type { CartItem } from '../context/ShopContext';
 import { isBundleEligible } from '../data/products';
 import { AppliedBundle, describeBundles } from './pricing';
+import { getAdRef } from './adRef';
 
 // Business WhatsApp number in international format (country code + number, no "+" or spaces).
 export const ENQUIRY_WHATSAPP_NUMBER = '917021240047';
@@ -52,6 +53,8 @@ export const buildEnquiryMessage = ({
     ].join('\n');
   });
 
+  const adRef = getAdRef();
+
   const lines = [
     'Hello SORA, I would like to place an enquiry for the following:',
     '',
@@ -71,6 +74,7 @@ export const buildEnquiryMessage = ({
       : []),
     `*Total (Free shipping): ${formatPrice(total)}*`,
     `Payment preference: ${paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online payment (Razorpay link on WhatsApp)'}`,
+    ...(adRef ? [`Ref: ${adRef}`] : []),
     '',
     'Please confirm availability and next steps. Thank you!',
   ];
