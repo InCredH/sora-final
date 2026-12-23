@@ -31,21 +31,6 @@ export const PATRON_POSTS: PatronPost[] = [
     featuredStory: "Verified Patron • Community Feature"
   },
   {
-    id: "patron-3",
-    instagramHandle: "@nazneen",
-    name: "Nazneen M.",
-    city: "Mumbai // Kharghar",
-    image: "/images-web/nagi/nagi-model-2.jpg",
-    productId: "prod_nagi",
-    productName: "NAGI",
-    productCategory: "The Star",
-    productPrice: 1799,
-    productImage: "/images-web/nagi/nagi-front.jpg",
-    quote: "Thought of experimenting with sunglasses and SORA didn't disappoint. The NAGI frame is a perfect blend.",
-    verifiedBadge: true,
-    featuredStory: "Verified Patron • Studio Highlight"
-  },
-  {
     id: "patron-2",
     instagramHandle: "@gaawwrgi",
     name: "Gargi T.",
@@ -60,5 +45,19 @@ export const PATRON_POSTS: PatronPost[] = [
     verifiedBadge: true,
     featuredStory: "Verified Patron • Studio Highlight"
   },
-  
+  {
+    id: "patron-4",
+    instagramHandle: "@lalee.sahill",
+    name: "Sahil L.",
+    city: "Mumbai // Kharghar",
+    image: "/images-web/patrons/sahil-kumo.jpg",
+    productId: "prod_kumo",
+    productName: "KUMO",
+    productCategory: "The Cloud",
+    productPrice: 1299,
+    productImage: "/images-web/kumo/kumo-front.jpg",
+    quote: "KUMO goes with everything I wear. Throw it on and the whole fit comes together.",
+    verifiedBadge: true,
+    featuredStory: "Verified Patron • Studio Highlight"
+  }
 ];

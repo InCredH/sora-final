@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ProductVariant, PRODUCTS, BUNDLE_OFFER, BUNDLE_TIERS, productHash, isBundleEligible, isLowStock, withVariant } from '../data/products';
+import { ProductVariant, PRODUCTS, LISTED_PRODUCTS, BUNDLE_OFFER, BUNDLE_TIERS, productHash, isBundleEligible, isLowStock, withVariant } from '../data/products';
 import { useShop } from '../context/ShopContext';
 import { ProductCard } from '../components/ProductCard';
 import { StarRating } from '../components/StarRating';
@@ -120,7 +120,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ onOpenPoli
   };
 
   // Other frames — bundle-eligible ones first so shoppers can complete a pair.
-  const relatedProducts = PRODUCTS.filter((p) => p.id !== product.id)
+  const relatedProducts = LISTED_PRODUCTS.filter((p) => p.id !== product.id)
     .sort((a, b) => Number(isBundleEligible(b)) - Number(isBundleEligible(a)))
     .slice(0, 4);
 

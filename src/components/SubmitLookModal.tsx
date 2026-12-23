@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PRODUCTS } from '../data/products';
+import { LISTED_PRODUCTS } from '../data/products';
 import { X, Check, Sparkles, Upload, ArrowRight, ShieldCheck, Camera } from 'lucide-react';
 
 const InstagramIcon: React.FC<{ size?: number; className?: string }> = ({ size = 14, className = "" }) => (
@@ -20,7 +20,7 @@ export const SubmitLookModal: React.FC<SubmitLookModalProps> = ({ isOpen, onClos
   const [handle, setHandle] = useState('');
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState(PRODUCTS[0].id);
+  const [selectedProduct, setSelectedProduct] = useState(LISTED_PRODUCTS[0].id);
   const [quote, setQuote] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<string>(
@@ -156,7 +156,7 @@ export const SubmitLookModal: React.FC<SubmitLookModalProps> = ({ isOpen, onClos
                     onChange={(e) => setSelectedProduct(e.target.value)}
                     className="w-full bg-white border border-[#2C211B]/20 rounded-lg p-2.5 text-xs font-mono-tech text-[#2C211B] focus:border-[#861F3A] focus:ring-1 focus:ring-[#861F3A] focus:outline-none shadow-xs cursor-pointer"
                   >
-                    {PRODUCTS.map((p) => (
+                    {LISTED_PRODUCTS.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.name} ({p.subtitle})
                       </option>

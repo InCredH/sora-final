@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { PRODUCTS, BUNDLE_OFFER, isBundleEligible, isProductInStock } from '../data/products';
+import { LISTED_PRODUCTS, BUNDLE_OFFER, isBundleEligible, isProductInStock } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { useShop } from '../context/ShopContext';
 import { SlidersHorizontal, X, Grid, LayoutGrid, Check, Sparkles } from 'lucide-react';
@@ -17,10 +17,10 @@ export const ShopPage: React.FC = () => {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
 
   const categories = ['All', BUNDLE_FILTER];
-  const shapes = ['All', ...Array.from(new Set(PRODUCTS.flatMap((p) => (p.shape ? [p.shape] : []))))];
+  const shapes = ['All', ...Array.from(new Set(LISTED_PRODUCTS.flatMap((p) => (p.shape ? [p.shape] : []))))];
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((p) => {
+    return LISTED_PRODUCTS.filter((p) => {
       if (selectedCategoryFilter === BUNDLE_FILTER && !isBundleEligible(p)) return false;
       if (selectedShape !== 'All' && p.shape !== selectedShape) return false;
       if (inStockOnly && !isProductInStock(p)) return false;
